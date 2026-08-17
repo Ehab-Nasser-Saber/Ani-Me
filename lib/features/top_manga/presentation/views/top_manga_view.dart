@@ -73,7 +73,7 @@ class TopMangaWidget extends StatelessWidget {
                   },
                 ),
                 MangaSectionListView(
-                  height: 32.h,
+                  height: 36.h,
                   itemCount: mangas.data!.length,
                   itemBuilder: (context, index) {
                     if (index < 5) {

@@ -1,6 +1,7 @@
 import '../../../../../core/shared/extentions/validation.dart';
 import '../../../../top_anime/presentation/widgets/anime_details_widgets/widgets.imports.dart';
 
+import 'package:flutter_feather_icons/flutter_feather_icons.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 
 import '../../widgets/auth_widgets/login_button_widget.dart';
@@ -40,7 +41,13 @@ class _ResetPasswordState extends State<ResetPassword> {
         FocusScope.of(context).unfocus();
       },
       child: Scaffold(
-        appBar: AppBar(centerTitle: true, title: const Text('Reset Password')),
+        appBar: AppBar(
+          centerTitle: true,
+          title: const Text(
+            'Reset Password',
+            style: TextStyle(color: primaryColor, fontWeight: FontWeight.w600),
+          ),
+        ),
         body: Padding(
           padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.053),
           child: Column(
@@ -62,7 +69,7 @@ class _ResetPasswordState extends State<ResetPassword> {
                       textEditingController: emailController,
                       keyboardType: TextInputType.emailAddress,
                       obscureText: false,
-                      hintText: "Email",
+                      prefixIcon: FeatherIcons.mail,
                       labelText: "Email",
                       errorText: validateEmail ? emailErrorText : "",
                       onTap: () {
@@ -76,7 +83,7 @@ class _ResetPasswordState extends State<ResetPassword> {
                       },
                       textStyle: TextStyle(
                         color: !validateEmail
-                            ? Theme.of(context).colorScheme.onPrimary
+                            ? Theme.of(context).textColor
                             : errorColor,
                       )),
                 ),

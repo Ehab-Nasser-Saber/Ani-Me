@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../../core/color/colors.dart';
+
 class AnimeSectionHeader extends StatelessWidget {
   final String title;
   final Function() onSeeAllTap;
@@ -30,12 +32,17 @@ class AnimeSectionHeader extends StatelessWidget {
             child: Row(
               children: [
                 Text(
-                  'seeAll',
-                  style: textTheme.bodyLarge,
+                  'View All',
+                  style: textTheme.bodySmall?.copyWith(
+                    color: primaryColor,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
+                const SizedBox(width: 2),
                 const Icon(
                   Icons.arrow_forward_ios_rounded,
-                  size: 12,
+                  size: 10,
+                  color: primaryColor,
                 ),
               ],
             ),

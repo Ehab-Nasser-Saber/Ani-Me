@@ -10,6 +10,7 @@ class CustomTextFieldForAuth extends StatefulWidget {
     this.keyboardType,
     this.hintText,
     this.suffixIcon,
+    this.prefixIcon,
     this.onClickSuffixIcon,
     this.onEditingComplete,
     this.prefixColor,
@@ -39,6 +40,7 @@ class CustomTextFieldForAuth extends StatefulWidget {
   final TextInputType? keyboardType;
   final String? hintText, errorText, labelText;
   final Widget? suffixIcon;
+  final IconData? prefixIcon;
   final Function? onClickSuffixIcon;
   final VoidCallback? onEditingComplete;
   final Color? prefixColor;
@@ -66,6 +68,13 @@ class CustomTextFieldForAuth extends StatefulWidget {
 class CustomTextFieldForAuthState extends State<CustomTextFieldForAuth> {
   @override
   Widget build(BuildContext context) {
+    final borderRadius = BorderRadius.circular(12);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final borderColor = !widget.validate!
+        ? primaryColor.withValues(alpha: 0.35)
+        : errorColor;
+    final activeColor = !widget.validate! ? primaryColor : errorColor;
+
     return TextFormField(
       validator: widget.validator,
       onChanged: widget.onChanged,
@@ -75,65 +84,65 @@ class CustomTextFieldForAuthState extends State<CustomTextFieldForAuth> {
       controller: widget.textEditingController,
       obscureText: widget.obscureText!,
       keyboardType: widget.keyboardType,
-      cursorHeight: 22,
+      cursorHeight: 20,
       readOnly: widget.readOnly!,
       onEditingComplete: widget.onEditingComplete,
       style: widget.textStyle,
       scrollController: widget.scrollController,
       maxLines: widget.maxLines,
       decoration: InputDecoration(
-        floatingLabelBehavior: FloatingLabelBehavior.always,
-        enabledBorder: UnderlineInputBorder(
-            borderSide: BorderSide(color: primaryColor.withOpacity(0.5))),
-        focusedBorder: UnderlineInputBorder(
-            borderSide: BorderSide(
-                color: !widget.validate!
-                    ? primaryColor
-                    : const Color(0xffEB001B))),
-        border: UnderlineInputBorder(
-            borderSide: BorderSide(color: primaryColor.withOpacity(0.5))),
-        errorBorder: UnderlineInputBorder(
-            borderSide: BorderSide(
-                color: !widget.validate!
-                    ? primaryColor
-                    : const Color(0xffEB001B))),
-        focusedErrorBorder: UnderlineInputBorder(
-            borderSide: BorderSide(
-                color: !widget.validate!
-                    ? primaryColor
-                    : const Color(0xffEB001B))),
+        floatingLabelBehavior: FloatingLabelBehavior.auto,
         filled: true,
-        fillColor: Colors.transparent,
+        fillColor: isDark
+            ? Colors.white.withValues(alpha: 0.05)
+            : Colors.black.withValues(alpha: 0.035),
+        border: OutlineInputBorder(
+          borderRadius: borderRadius,
+          borderSide: BorderSide(color: borderColor),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: borderRadius,
+          borderSide: BorderSide(color: borderColor),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: borderRadius,
+          borderSide: BorderSide(color: activeColor, width: 1.5),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: borderRadius,
+          borderSide: const BorderSide(color: errorColor),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: borderRadius,
+          borderSide: const BorderSide(color: errorColor, width: 1.5),
+        ),
+        contentPadding:
+            widget.contentPadding ??
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        prefixIcon: widget.prefixIcon != null
+            ? Icon(widget.prefixIcon, size: 20, color: activeColor)
+            : null,
         suffixIconConstraints:
             widget.suffixIconConstraints ?? const BoxConstraints(maxWidth: 45),
-        isCollapsed: true,
-        contentPadding: widget.contentPadding ??
-            const EdgeInsets.only(
-              top: 15,
-              bottom: 5,
-            ),
         suffixIcon: widget.suffixIcon,
         hintText: widget.hintText,
         hintStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(
               fontWeight: FontWeight.w400,
               fontSize: 14,
-              height: 3.5,
-              color:
-                  !widget.validate! ? secondaryColor : const Color(0xffEB001B),
+              color: Theme.of(context).hintColor,
             ),
         labelStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(
-              fontWeight: FontWeight.w600,
-              fontSize: 18,
-              color: !widget.validate! ? primaryColor : const Color(0xffEB001B),
+              fontWeight: FontWeight.w500,
+              fontSize: 15,
+              color: activeColor,
             ),
         labelText: widget.labelText,
         errorText: widget.errorText != "" ? widget.errorText : null,
         errorStyle: Theme.of(context)
             .textTheme
             .bodyLarge!
-            .copyWith(height: 1, color: const Color(0xffEB001B)),
-        prefix:
-            widget.prefix ?? const Padding(padding: EdgeInsets.only(left: 0.0)),
+            .copyWith(height: 1, color: errorColor),
+        prefix: widget.prefix,
       ),
     );
   }

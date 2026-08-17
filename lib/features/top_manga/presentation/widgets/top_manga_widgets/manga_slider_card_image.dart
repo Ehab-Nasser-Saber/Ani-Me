@@ -31,7 +31,7 @@ class MangaSliderCardImage extends StatelessWidget {
         );
       },
       child: ImageWithShimmer(
-        height: size.height * 0.6,
+        height: size.height * 0.5,
         width: double.infinity,
         imageUrl: imageUrl,
       ),

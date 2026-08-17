@@ -18,7 +18,7 @@ class MediaCarouselSlider extends StatelessWidget {
       itemCount: 5,
       options: CarouselOptions(
         viewportFraction: 1,
-        height: size.height * 0.55,
+        height: size.height * 0.46,
         autoPlay: true,
       ),
       itemBuilder: itemBuilder,

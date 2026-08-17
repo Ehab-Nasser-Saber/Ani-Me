@@ -58,12 +58,7 @@ class _SignUpViewState extends State<SignUpView> {
         FocusScope.of(context).unfocus();
       },
       child: Scaffold(
-        appBar: PreferredSize(
-          preferredSize: Size(screenWidth, screenHeight * 0.07),
-          child: AppBarWidget(
-            title: "sign_up".tr(context),
-          ),
-        ),
+        appBar: AppBar(),
         body: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
           padding: EdgeInsets.symmetric(horizontal: 5.w),
@@ -71,15 +66,20 @@ class _SignUpViewState extends State<SignUpView> {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
-                height: 4.h,
+              Center(
+                child: Image.asset(
+                  'assets/images/anime3.png',
+                  height: 22.h,
+                ),
               ),
+              SizedBox(height: 2.h),
               CustomTextFieldForAuth(
                 validate: validateName,
                 textEditingController: nameController,
                 keyboardType: TextInputType.name,
                 obscureText: false,
                 textAlign: TextAlign.justify,
+                prefixIcon: FeatherIcons.user,
                 hintText: "enter_name".tr(context),
                 labelText: "name".tr(context),
                 errorText: validateName ? validateNameText : "",
@@ -96,7 +96,7 @@ class _SignUpViewState extends State<SignUpView> {
                   keyboardType: TextInputType.emailAddress,
                   obscureText: false,
                   textAlign: TextAlign.justify,
-                  hintText: "email".tr(context),
+                  prefixIcon: FeatherIcons.mail,
                   labelText: "email".tr(context),
                   errorText: validateEmail ? emailErrorText : "",
                   onEditingComplete: () async {
@@ -104,7 +104,7 @@ class _SignUpViewState extends State<SignUpView> {
                   },
                   textStyle: TextStyle(
                     color: !validateEmail
-                        ? Theme.of(context).colorScheme.onPrimary
+                        ? Theme.of(context).textColor
                         : errorColor,
                   )),
               SizedBox(
@@ -115,7 +115,7 @@ class _SignUpViewState extends State<SignUpView> {
                   keyboardType: TextInputType.visiblePassword,
                   obscureText: !showPassword,
                   textAlign: TextAlign.justify,
-                  hintText: "password".tr(context),
+                  prefixIcon: FeatherIcons.lock,
                   labelText: "password".tr(context),
                   validate: validatePassword,
                   suffixIcon: !showPassword
@@ -148,7 +148,7 @@ class _SignUpViewState extends State<SignUpView> {
                   },
                   textStyle: TextStyle(
                     color: !validatePassword
-                        ? Theme.of(context).colorScheme.onPrimary
+                        ? Theme.of(context).textColor
                         : errorColor,
                   )),
               SizedBox(
@@ -167,7 +167,7 @@ class _SignUpViewState extends State<SignUpView> {
                   keyboardType: TextInputType.visiblePassword,
                   obscureText: !showConfirmPassword,
                   textAlign: TextAlign.justify,
-                  hintText: "confrim_password".tr(context),
+                  prefixIcon: FeatherIcons.lock,
                   labelText: "confrim_password".tr(context),
                   suffixIcon: !showConfirmPassword
                       ? IconButton(
@@ -198,7 +198,7 @@ class _SignUpViewState extends State<SignUpView> {
                   },
                   textStyle: TextStyle(
                     color: !validateConfirmPassword
-                        ? Theme.of(context).colorScheme.onPrimary
+                        ? Theme.of(context).textColor
                         : errorColor,
                   )),
               SizedBox(
@@ -251,13 +251,19 @@ class _SignUpViewState extends State<SignUpView> {
                       onTap: () {
                         CustomNavigator.pop();
                       },
-                      child: Text("log_in".tr(context),
-                          overflow: TextOverflow.ellipsis),
+                      child: Text(
+                        "log_in".tr(context),
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: primaryColor,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
                     ),
                   ],
                 ),
               ),
-              SizedBox(height: 25.h),
+              SizedBox(height: 3.h),
             ],
           ),
         ),

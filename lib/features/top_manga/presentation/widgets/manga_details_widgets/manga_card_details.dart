@@ -14,7 +14,9 @@ class MangaCardDetails extends StatelessWidget {
     if (mangaDetails.chapters != null &&
         mangaDetails.published!.prop!.from!.year != null &&
         mangaDetails.score != null) {
-      return Row(
+      // Wrap instead of Row so overflow wraps to a new line instead of erroring.
+      return Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           if (mangaDetails.chapters != null) ...[
             Text(

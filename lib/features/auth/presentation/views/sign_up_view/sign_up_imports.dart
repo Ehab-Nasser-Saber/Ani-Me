@@ -11,4 +11,3 @@ export '../../../../../localization/app_localizations.dart';
 export '../../cubit/auth_cubit.dart';
 export '../../widgets/auth_widgets/custom_text_field_for_auth.dart';
 export '../../widgets/auth_widgets/login_button_widget.dart';
-export '../../widgets/auth_widgets/top_app_bar_widget.dart';

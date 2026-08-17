@@ -1,6 +1,6 @@
 import 'package:sizer/sizer.dart';
 
-import '../../../../../core/global_widgets/login_top_bar.dart';
+import '../../../../../core/theme/app_theme.dart';
 import '../../../../../core/util/snackbar_message.dart';
 import 'sign_in_imports.dart';
 
@@ -37,7 +37,7 @@ class _SignInBodyState extends State<SignInBody> {
     var screenHeight = MediaQuery.of(context).size.height;
 
     return Scaffold(
-      appBar: const LoginTopBar(title: 'Login to make a Fav List'),
+      appBar: AppBar(),
       resizeToAvoidBottomInset: true,
       body: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
@@ -47,24 +47,26 @@ class _SignInBodyState extends State<SignInBody> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Center(
-              child: Image.asset('assets/images/anime3.png'),
+              child: Image.asset(
+                'assets/images/anime3.png',
+                height: 22.h,
+              ),
             ),
+            SizedBox(height: 2.h),
             CustomTextFieldForAuth(
                 validate: validateEmail,
                 textEditingController: emailController,
                 keyboardType: TextInputType.emailAddress,
                 obscureText: false,
                 textAlign: TextAlign.justify,
-                hintText: "email".tr(context),
+                prefixIcon: FeatherIcons.mail,
                 labelText: "email".tr(context),
                 errorText: validateEmail ? emailErrorText : "",
                 onEditingComplete: () async {
                   FocusScope.of(context).unfocus();
                 },
                 textStyle: TextStyle(
-                  color: !validateEmail
-                      ? Theme.of(context).colorScheme.onPrimary
-                      : errorColor,
+                  color: !validateEmail ? Theme.of(context).textColor : errorColor,
                 )),
             SizedBox(
               height: 2.h,
@@ -75,7 +77,7 @@ class _SignInBodyState extends State<SignInBody> {
               keyboardType: TextInputType.visiblePassword,
               obscureText: !showPassword,
               textAlign: TextAlign.justify,
-              hintText: "password".tr(context),
+              prefixIcon: FeatherIcons.lock,
               labelText: "password".tr(context),
               // FIX: password errors were computed but never displayed
               errorText: validatePassword ? passwordText : "",
@@ -115,6 +117,10 @@ class _SignInBodyState extends State<SignInBody> {
               child: Text(
                 "forgot_pw".tr(context),
                 overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: primaryColor,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
             SizedBox(
@@ -150,7 +156,7 @@ class _SignInBodyState extends State<SignInBody> {
                   // instead of on every keystroke while typing.
                   onPressed: submit),
             ),
-            SizedBox(height: 3.h),
+            SizedBox(height: 4.h),
             Center(
               child: RichText(
                 text: TextSpan(
@@ -172,12 +178,17 @@ class _SignInBodyState extends State<SignInBody> {
                           child: Text(
                             "sign_up".tr(context),
                             overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: primaryColor,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ))
                   ],
                 ),
               ),
             ),
+            SizedBox(height: 3.h),
             Center(
               child: TextButton(
                   onPressed: () {
@@ -186,11 +197,12 @@ class _SignInBodyState extends State<SignInBody> {
                   child: const Text(
                     'Back To Main Page',
                     style: TextStyle(
-                        decoration: TextDecoration.underline,
-                        color: primaryColor),
+                      color: primaryColor,
+                      fontWeight: FontWeight.w600,
+                    ),
                   )),
             ),
-            SizedBox(height: 25.h),
+            SizedBox(height: 3.h),
           ],
         ),
       ),

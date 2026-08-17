@@ -73,7 +73,7 @@ class TopAnimeWidget extends StatelessWidget {
                   },
                 ),
                 AnimeSectionListView(
-                  height: 32.h,
+                  height: 36.h,
                   itemCount: animes.data!.length,
                   itemBuilder: (context, index) {
                     if (index < 5) {

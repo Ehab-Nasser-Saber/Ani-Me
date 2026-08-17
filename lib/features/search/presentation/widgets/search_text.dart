@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/color/colors.dart';
+
 class SearchText extends StatelessWidget {
   const SearchText({
     super.key,
@@ -10,26 +12,36 @@ class SearchText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
     return Expanded(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Text(
-            'Search',
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 32),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.search_rounded,
+                size: 56,
+                color: primaryColor.withValues(alpha: 0.5),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                isAnime ? 'Search Anime' : 'Search Manga',
+                textAlign: TextAlign.center,
+                style: textTheme.titleMedium,
+              ),
+              const SizedBox(height: 6),
+              Text(
+                isAnime
+                    ? 'Type a title above to find anime.'
+                    : 'Type a title above to find manga.',
+                textAlign: TextAlign.center,
+                style: textTheme.bodyLarge,
+              ),
+            ],
           ),
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: isAnime
-                ? const Text(
-                    'By typing in search bar, Anime search in Ani-Me and then show you the best results.',
-                    textAlign: TextAlign.center,
-                  )
-                : const Text(
-                    'By typing in search bar, Manga search in Ani-Me and then show you the best results.',
-                    textAlign: TextAlign.center,
-                  ),
-          ),
-        ],
+        ),
       ),
     );
   }

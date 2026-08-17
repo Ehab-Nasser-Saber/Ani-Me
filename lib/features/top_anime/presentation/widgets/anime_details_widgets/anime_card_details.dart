@@ -14,7 +14,9 @@ class AnimeCardDetails extends StatelessWidget {
     if (animeDetails.episodes != null &&
         animeDetails.year != null &&
         animeDetails.score != null) {
-      return Row(
+      // Wrap instead of Row so overflow wraps to a new line instead of erroring.
+      return Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           if (animeDetails.episodes != null) ...[
             Text(

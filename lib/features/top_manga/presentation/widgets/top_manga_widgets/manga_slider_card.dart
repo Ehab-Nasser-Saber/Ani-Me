@@ -39,7 +39,7 @@ class MangaSliderCard extends StatelessWidget {
                 bottom: 10,
               ),
               child: SizedBox(
-                height: size.height * 0.55,
+                height: size.height * 0.46,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.end,
                   crossAxisAlignment: CrossAxisAlignment.start,

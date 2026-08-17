@@ -2,7 +2,7 @@ name: ani_me
 description: "Ani-Me | Browse top anime & manga, search titles, and manage your watch/read lists."
 publish_to: 'none'
 
-version: 1.0.1+3
+version: 1.1.0+4
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
@@ -32,6 +32,7 @@ dependencies:
   loader_overlay: ^5.0.0
   url_launcher: ^6.3.2
   readmore: ^3.0.0
+  lottie: ^3.3.1
 
 dev_dependencies:
   flutter_test:
